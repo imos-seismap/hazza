@@ -1,5 +1,5 @@
 // تطبيق «هزة أرضية» للمواطنين - غيّر رقم النسخة كل ما ترفع تعديل
-const VERSION = "hazza-v1.2";
+const VERSION = "hazza-v1.4";
 const CORE = ['./', 'index.html', 'config.js', 'push-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'badge-96.png',
   'img/org.png', 'img/imos.png', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2'];
 const IMG = "hazza-img";

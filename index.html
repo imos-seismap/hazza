@@ -36,7 +36,7 @@ body{overscroll-behavior-y:none}
 button{font-family:inherit;cursor:pointer}
 [hidden]{display:none!important}
 /* ===== splash ===== */
-#sp{position:fixed;inset:0;z-index:100;overflow:hidden;background:#050d1f;direction:ltr;transition:opacity .45s}
+#sp{color:#eaf0fb;position:fixed;inset:0;z-index:100;overflow:hidden;background:#050d1f;direction:ltr;transition:opacity .45s}
 #sp.out{opacity:0;pointer-events:none}
 #sp .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#163a78 0,#0a1a3a 45%,#050d1f 75%)}
 #sp .grid{position:absolute;inset:-20px;background-image:linear-gradient(rgba(90,132,208,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,132,208,.08) 1px,transparent 1px);background-size:24px 24px;animation:spgd 6.6s linear both}
@@ -130,6 +130,7 @@ button{font-family:inherit;cursor:pointer}
 .fl.ok{background:linear-gradient(135deg,#0f4a3a,#0b3329);border-color:#2a8a66}
 .fwl{display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 0 0;border-top:1px solid #1f3560;margin-top:2px;color:#cfe0ff;text-decoration:none;font-weight:700;font-size:13.5px}
 .fwl img{width:26px;height:26px;border-radius:50%;background:#fff;padding:1px}
+#upd{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;z-index:300;display:flex;flex-direction:column;gap:2px;align-items:center;background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border:0;border-radius:16px;padding:11px 14px;font:inherit;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:updIn .45s ease}#upd b{font-size:15px}#upd span{font-size:12.5px;opacity:.9}@keyframes updIn{from{transform:translateY(-130%)}to{transform:none}}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f2148;border:1px solid #3b5795;color:#fff;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:700;z-index:200;pointer-events:none;direction:rtl;width:max-content;max-width:calc(100vw - 32px);text-align:center;transition:opacity .3s}
 /* sheets & overlays */
 .dim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40}
@@ -139,7 +140,7 @@ button{font-family:inherit;cursor:pointer}
 .stp span.n{width:24px;height:24px;border-radius:50%;background:#e3121b;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none;font-size:12px}
 .seg{display:flex;gap:6px}.seg button{flex:1;padding:7px;border-radius:10px;font-size:13px;font-weight:900;background:#13284f;color:#9fb0cc;border:1px solid #2b4677;font-family:Arial,sans-serif}.seg button.on{background:#1f4fa0;color:#fff;border-color:#3b74d6}
 /* onboarding */
-.ob{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#132e60,#071226 70%);direction:rtl;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));text-align:center;gap:14px;overflow-y:auto}
+.ob{color:#eaf0fb;position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#132e60,#071226 70%);direction:rtl;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));text-align:center;gap:14px;overflow-y:auto}
 .ob .skp{align-self:flex-start;background:none;border:0;font-size:14px;color:#9fb0cc;font-weight:700;padding:6px}
 .ob .art{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#1d3f7a,#0c1f44 70%);display:flex;align-items:center;justify-content:center;font-size:90px;margin-top:10px;position:relative;flex:none}
 .ob .art .chip{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;font-weight:900;border-radius:99px;padding:3px 14px;font-family:Arial,sans-serif}
@@ -264,6 +265,14 @@ html.lt,html.lt body{background:#eef2f9;color:#13233f}
 .pv.d{background:#050d1f}.pv.d .a{background:#1b3466}.pv.d .b{background:#0e2148;border:1px solid #2b4677}.pv.d .c{background:#e3121b}
 .pv.l{background:#eef2f9}.pv.l .a{background:#c9d6ec}.pv.l .b{background:#fff;border:1px solid #d6e0f0}.pv.l .c{background:#e3121b}
 .pv.au{padding:0;flex-direction:row;gap:0}.pv.au>div{flex:1;display:flex;flex-direction:column;gap:4px;padding:6px 4px}
+
+.imw{position:relative;aspect-ratio:3/2;background:#0a1730;overflow:hidden}.imw img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s;min-height:0!important}
+.imw.ld img{opacity:0}.imw .ldr{display:none}
+.imw.ld .ldr{display:flex;position:absolute;inset:0;z-index:1;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-style:normal;font-size:13px;font-weight:700;color:#9fb0cc;background:linear-gradient(100deg,#0c1d40 30%,#16305f 50%,#0c1d40 70%);background-size:300% 100%;animation:shm 1.4s linear infinite}
+.imw .ldr b{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#ff5a61;animation:spin .8s linear infinite}
+@keyframes shm{from{background-position:100% 0}to{background-position:-200% 0}}@keyframes spin{to{transform:rotate(360deg)}}
+.lt .imw{background:#e6edf8}.lt .imw.ld .ldr{color:#5a6b8c;background:linear-gradient(100deg,#e6edf8 30%,#f4f8fe 50%,#e6edf8 70%);background-size:300% 100%}.lt .imw .ldr b{border-color:rgba(11,42,94,.15);border-top-color:#e3121b}
+.btn.g:disabled{opacity:1}
 </style>
 </head>
 <body>
@@ -343,7 +352,7 @@ function afterSplash(fn){if(spDone)fn();else spCb=fn}
 
 /* ===== البيانات ===== */
 let FEED=LS.get("hz-feed",{items:[],felt:24}),VIEW="home",CUR=null;
-async function loadFeed(){try{const j=await api({op:"feed"});if(j&&j.ok){FEED=j;LS.set("hz-feed",j);return true}}catch(e){}return false}
+async function loadFeed(){try{const j=await api({op:"feed"});if(j&&j.ok){FEED=j;LS.set("hz-feed",j);try{preloadImgs()}catch(e){}return true}}catch(e){}return false}
 function byPid(p){return(FEED.items||[]).find(i=>i.pid===p)}
 function titleOf(it,short){let t=String(it.title||String(it.news||"").split("\n")[0]||`هزة أرضية بقوة (${it.mag}) درجة`);if(short)t=t.replace(/^الأنواء الجوية:\s*/,"");return it.test?"[تجريبي] "+t:t}
 function bodyOf(it){const ls=String(it.news||"").split("\n");return ls.slice(1).join("\n").trim()}
@@ -362,10 +371,15 @@ async function pushToken(){const FV="10.12.2";const app=await import(`https://ww
   const fa=app.getApps().length?app.getApp():app.initializeApp({apiKey:PCFG.apiKey,authDomain:PCFG.authDomain,projectId:PCFG.projectId,messagingSenderId:PCFG.messagingSenderId,appId:PCFG.appId});
   const reg=await navigator.serviceWorker.ready;return await msg.getToken(msg.getMessaging(fa),{vapidKey:PCFG.vapidKey,serviceWorkerRegistration:reg})}
 async function pushRegister(){const t=await pushToken();if(!t)return false;if(t!==LS.get("hz-push-token","")||Date.now()-LS.get("hz-push-at",0)>7*864e5){const j=await api(null,{op:"cpush-sub",dev:DEV(),os:OS,token:t});if(!j||!j.ok)return false;LS.set("hz-push-token",t);LS.set("hz-push-at",Date.now())}return true}
-async function enablePush(){if(pushState()==="ios-install"){showSheet("ios");return false}if(!pushSupported()){toast("الإشعارات غير مدعومة على هذا المتصفح");return false}
+let PUSHBUSY=false;
+function pushBtns(on){document.querySelectorAll('[data-act="push"]').forEach(b=>{if(on){b.dataset.t=b.dataset.t||b.innerHTML;b.innerHTML="⏳ جارٍ التفعيل…";b.disabled=true}else if(b.dataset.t){b.innerHTML=b.dataset.t;b.disabled=false}})}
+async function enablePush(fromOb){if(pushState()==="ios-install"){showSheet("ios");return false}if(!pushSupported()){toast("الإشعارات غير مدعومة على هذا المتصفح");return false}
+  if(PUSHBUSY)return false;PUSHBUSY=true;pushBtns(true);
   let p="default";try{p=await Notification.requestPermission()}catch(e){}
-  if(p!=="granted"){if(p==="denied")toast("الإشعارات متوقفة. تكدر تفعّلها من إعدادات الهاتف.");render();return false}
-  try{const ok=await pushRegister();if(ok){toast("✓ تفعّلت الإشعارات");sendEvents(true)}else toast("ما كدرنا نفعّل الإشعارات، جرب بعدين");render();return ok}catch(e){toast("ما كدرنا نفعّل الإشعارات، جرب بعدين");render();return false}}
+  if(p!=="granted"){PUSHBUSY=false;pushBtns(false);if(p==="denied")toast("الإشعارات متوقفة. يمكنك تفعيلها من إعدادات الهاتف.");if(!fromOb)render();return false}
+  /* التسجيل يكمل بالخلفية حتى لا يعلق التطبيق */
+  pushRegister().then(ok=>{PUSHBUSY=false;if(ok){toast("✓ تم تفعيل الإشعارات");sendEvents(true)}else toast("تعذّر إكمال التفعيل، سنحاول مجدداً تلقائياً");if(!$(".ob"))render()}).catch(()=>{PUSHBUSY=false;toast("تعذّر إكمال التفعيل، سنحاول مجدداً تلقائياً");if(!$(".ob"))render()});
+  return true}
 
 /* ===== التثبيت ===== */
 let BIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e});
@@ -384,7 +398,7 @@ function banner(){const s=pushState();
 function home(){VIEW="home";CUR=null;const items=FEED.items||[],L=items[0];
   let h=`<div class="top"><img class="lg" src="icon-192.png" alt=""><div class="tt"><b>هزة أرضية - الرصد الزلزالي</b><small>الهيئة العامة للأنواء الجوية والرصد الزلزالي</small></div>${themeBtn()}${fbIcon()}</div><div class="pg">`;
   h+=banner();
-  if(L){h+=`<div class="card" id="latest" data-q="${esc(L.pid)}" style="cursor:pointer"><div class="${L.test?"wm":""}"><img src="${esc(L.img)}" alt="صورة تقرير الهزة" loading="eager"></div><div class="in"><span class="tag${L.test?" t":""}">${L.test?"🧪 تجريبي":"<i></i>آخر هزة"} · ${esc(ago(L.created))}</span><div class="ct">${esc(titleOf(L,true))}</div></div></div>`}
+  if(L){h+=`<div class="card" id="latest" data-q="${esc(L.pid)}" style="cursor:pointer"><div class="imw ld ${L.test?"wm":""}"><i class="ldr"><b></b>جارٍ تحميل صورة التقرير…</i><img src="${esc(L.img)}" alt="صورة تقرير الهزة" loading="eager" decoding="async"></div><div class="in"><span class="tag${L.test?" t":""}">${L.test?"🧪 تجريبي":"<i></i>آخر هزة"} · ${esc(ago(L.created))}</span><div class="ct">${esc(titleOf(L,true))}</div></div></div>`}
   else h+=`<div class="empty" id="latest"><i>✅</i><b>لا توجد هزات أرضية مسجلة حالياً</b><p>سيصلك إشعار فور تسجيل أي هزة أرضية من قسم الرصد الزلزالي.</p></div>`;
   h+=`<div class="two"><div class="mini sf" id="cSafe" data-act="safety" role="button" tabindex="0"><i>🛟</i><b>إرشادات السلامة</b><span>قبل وأثناء وبعد الهزة</span></div><a class="mini fw" id="cFollow" href="${FB_URL}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="img/org.png" alt=""><b>تابعونا على فيسبوك</b><span>الصفحة الرسمية للهيئة</span></a></div>`;
   if(items.length>1){h+=`<div class="h2">الهزات السابقة</div>`;for(const it of items.slice(1)){const m=it.multi>1;h+=`<button class="it" data-q="${esc(it.pid)}"><span class="mg${m?" r":""}">${esc(it.mag)}<small>${m?"أقواها":"درجة"}</small></span><div><b>${esc((it.test?"🧪 ":"")+(m?`نشاط زلزالي: ${it.multi} هزات`:(it.loc||titleOf(it))))}</b><span>${esc(dmy(it.date))}${it.time?" · "+esc(it.time)+" "+esc(it.ap||""):""}</span></div></button>`}}
@@ -393,7 +407,7 @@ function quake(pid){const it=byPid(pid);if(!it){home();toast("هذا التقر�
   const fd=LS.get("hz-felt",{})[pid],open=feltOpen(it);
   let h=`<div class="top"><button class="back" data-act="home" aria-label="رجوع">→</button><div class="tt"><b>تفاصيل الهزة</b><small>نُشر الساعة ${esc(hm(it.created))} · ${esc(dmy(String(bgd(it.created)?bgd(it.created).toISOString():"").slice(0,10)))}</small></div></div><div class="pg">`;
   if(it.test)h+=`<div class="tb">🧪 تقرير تجريبي – ليس هزة حقيقية</div>`;
-  h+=`<div class="card ${it.test?"wm":""}"><img src="${esc(it.img)}" alt="صورة تقرير الهزة"></div>`;
+  h+=`<div class="card imw ld ${it.test?"wm":""}"><i class="ldr"><b></b>جارٍ تحميل صورة التقرير…</i><img src="${esc(it.img)}" alt="صورة تقرير الهزة" decoding="async"></div>`;
   h+=`<div class="nw"><b>${esc(titleOf(it))}</b>${esc(bodyOf(it))}</div>`;
   h+=`<div class="two"><button class="btn g" data-act="share">مشاركة واتساب</button><button class="btn s" data-act="save">حفظ الصورة</button></div>`;
   if(fd)h+=`<div class="fl ok"><p><b>✓ شكراً لمشاركتك</b>وصلتنا إجابتك عن هذه الهزة.</p></div>`;
@@ -471,6 +485,13 @@ function showTheme(){const t=LS.get("hz-theme","auto"),o=(k,pv,b,s)=>`<button cl
   ov.innerHTML=`<div class="dim" data-x></div><div class="sheet"><div class="e" style="font-size:40px">🎨</div><b class="h">مظهر التطبيق</b><div class="thg">${o("light",L,"فاتح ☀️","خلفية بيضاء")}${o("dark",D,"داكن 🌙","الألوان الحالية")}${o("auto",A,"تلقائي 🌗","حسب إعداد الهاتف")}</div><button class="btn s" data-x>تم</button></div>`;
   ov.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{LS.set("hz-theme",b.dataset.th);applyTheme();showTheme();render()});ov.querySelectorAll("[data-x]").forEach(b=>b.onclick=closeOv)}
 applyTheme();
+
+/* إخفاء مؤشر التحميل عند وصول الصورة */
+document.addEventListener("load",e=>{const t=e.target;if(t&&t.tagName==="IMG"){const w=t.closest(".imw");if(w)w.classList.remove("ld")}},true);
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){const w=t.closest(".imw");if(w){const l=w.querySelector(".ldr");if(l)l.innerHTML="تعذّر تحميل الصورة، تحقق من الإنترنت"}}},true);
+new MutationObserver(()=>{document.querySelectorAll(".imw.ld img").forEach(im=>{if(im.complete&&im.naturalWidth)im.closest(".imw").classList.remove("ld")})}).observe(document.getElementById("app"),{childList:true,subtree:true});
+/* تحميل صور آخر التقارير مسبقاً */
+const PRE={};function preloadImgs(){(FEED.items||[]).slice(0,3).forEach(it=>{if(it.img&&!PRE[it.img]){PRE[it.img]=1;const im=new Image();im.decoding="async";im.src=it.img}})}
 function render(){if(VIEW==="quake"&&CUR)quake(CUR);else if(VIEW==="safety")safety();else if(VIEW==="map")mapView();else home()}
 /* ===== التنقل ===== */
 function go(v,arg,push=true){if(v==="quake"){if(push)history.pushState({v,arg},"","?q="+encodeURIComponent(arg));quake(arg)}else if(v==="safety"){if(push)history.pushState({v},"","?s=1");safety();window.scrollTo(0,0)}else if(v==="map"){if(push)history.pushState({v},"","?m=1");mapView();window.scrollTo(0,0)}else{if(push)history.pushState({v:"home"},"","./");home()}}
@@ -513,8 +534,8 @@ function onboarding(done){const slides=[];
   let i=0;const box=document.createElement("div");box.className="ob";document.body.append(box);
   const fin=()=>{box.remove();LS.set("hz-ob",true);done()};
   const show=()=>{const s=slides[i];box.innerHTML=`<button class="skp" ${s.last?'style="visibility:hidden"':""}>تخطي</button><div class="art">${s.art}${s.chip?`<span class="chip" style="background:${s.chip[1]}">${s.chip[0]}</span>`:""}</div><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>${s.steps?`<div class="stp">${s.steps.map((x,k)=>`<div>${/^✓/.test(x)?"":`<span class="n">${k+1}</span>`}${esc(x)}</div>`).join("")}</div>`:""}<div class="dots">${slides.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="ft2"><button class="btn" data-go>${esc(s.btn)}</button>${s.later?`<button class="btn s" data-next>لاحقاً</button>`:""}</div>`};
-  box.addEventListener("click",async e=>{if(e.target.closest(".skp")){fin();return}const g=e.target.closest("[data-go]"),n=e.target.closest("[data-next]");if(!g&&!n)return;const s=slides[i];
-    if(g&&s.act==="push")await enablePush();if(g&&s.act==="install")await installAndroid();if(s.last){fin();return}i++;show()});
+  let obBusy=false;box.addEventListener("click",async e=>{if(obBusy)return;if(e.target.closest(".skp")){fin();return}const g=e.target.closest("[data-go]"),n=e.target.closest("[data-next]");if(!g&&!n)return;const s=slides[i];
+    if(g&&s.act==="push"){obBusy=true;box.querySelectorAll("button").forEach(b=>b.disabled=true);g.innerHTML="⏳ جارٍ التفعيل…";const ok=await enablePush(true);if(ok){g.innerHTML="✓ تم تفعيل الإشعارات";g.classList.add("g");await new Promise(r=>setTimeout(r,700))}obBusy=false}if(g&&s.act==="install")await installAndroid();if(s.last){fin();return}i++;show()});
   show()}
 /* ===== الجولة التعريفية ===== */
 function tour(){const steps=[{el:"#latest",h:"👆 آخر هزة",t:"هنا يظهر آخر تقرير رسمي. اضغط عليه لقراءة الخبر كاملاً والمشاركة."},{el:"#cSafe",h:"🛟 إرشادات السلامة",t:"ماذا تفعل قبل الهزة وأثناءها وبعدها، وتعمل حتى بدون إنترنت."},{el:"#cFollow",h:"📘 تابعونا",t:"صفحة الهيئة الرسمية على فيسبوك لمتابعة كل الأخبار."},{el:"#nvMap",h:"🗺️ خارطة الهزات",t:"شاهد مواقع الهزات خلال آخر 24 ساعة وآخر أسبوع على خارطة العراق."}];
@@ -586,7 +607,8 @@ async function flushFelt(){const q=LS.get("hz-feltq",[]);if(!q.length||!navigato
 addEventListener("online",()=>{flushFelt();sendEvents(false)});
 
 /* ===== التشغيل ===== */
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.q){loadFeed().then(()=>go("quake",d.q))}})}
+if("serviceWorker" in navigator){const hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),30*60e3)}).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||$("#upd"))return;const u=document.createElement("button");u.id="upd";u.type="button";u.innerHTML="<b>✨ نزل تحديث جديد للتطبيق</b><span>اضغط هنا حتى يتحدث</span>";u.onclick=()=>location.reload();document.body.append(u)});navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.q){loadFeed().then(()=>go("quake",d.q))}})}
 (async function start(){
   const net=loadFeed();
   if(Q)await Promise.race([net,new Promise(r=>setTimeout(r,2500))]);
