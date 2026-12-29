@@ -6,6 +6,6 @@ window.IMOS_PUSH = {
   authDomain: "quake-report-26.firebaseapp.com",
   projectId: "quake-report-26",
   messagingSenderId: "842427480703",
-  appId: "",   // ← الصق هنا appId الجديد مال تطبيق المواطنين (من Firebase)
+  appId: "1:842427480703:web:c9ff3631fdd30fdee35d4a",   // ← الصق هنا appId الجديد مال تطبيق المواطنين (من Firebase)
   vapidKey: "BEzAse5Ik_VXx-Jn-ovlJ71a6cvO5evbc_uIDwfVm3VPXilITsa8WQn2IgIbmEBzmUmqGLs0p-8LOwEapTFWCWw"
 };
