@@ -1,7 +1,7 @@
 // تطبيق «هزة أرضية» للمواطنين - غيّر رقم النسخة كل ما ترفع تعديل
-const VERSION = "hazza-v2.0";
+const VERSION = "hazza-v2.0.1";
 // «الجديد بهالتحديث» اللي يطلع بنافذة التحديث، عدّله ويّا كل تحديث
-const NOTES = ["واجهة جديدة ويّا خارطة تفاعلية", "فحص الإشعارات بضغطة من زر 🔔", "تبويب «تعلّم» واختبار صغير"];
+const NOTES = ["تصحيح كتابة اسم «العراق» على الخارطة", "ترتيب أسماء المدن حول موقعك"];
 const META = "hazza-meta";
 const CORE = ['./', 'index.html', 'config.js', 'push-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'badge-96.png',
   'img/org.png', 'img/imos.png', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2'];

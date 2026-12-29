@@ -292,7 +292,7 @@ body:not(.lt-x)::before{content:"";position:fixed;inset:0;pointer-events:none;z-
 .g-iq{fill:#2c3560}.g-iqh{fill:none;stroke:#7dd3fc;stroke-width:5;opacity:.16;filter:blur(3px)}.g-pv{fill:none;stroke:#4a5a8c;stroke-width:.6;opacity:.85}
 .g-rv{fill:none;stroke:#28567f;stroke-width:.9}.g-lk{fill:#0f2a44;stroke:#28567f;stroke-width:.4}.g-iqb{fill:none;stroke:#7dd3fc;stroke-width:1.1;opacity:.75}
 .hmap text{font-family:C,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke-linejoin:round}
-.l-iq{fill:#c7d2ee;font-weight:900;stroke:#2c3560;letter-spacing:1px}.l-iq.f{opacity:.35}
+.l-iq{fill:#c7d2ee;font-weight:900;stroke:#2c3560}.l-iq.f{opacity:.35}
 .l-pv{fill:#c7d2ee;font-weight:700;stroke:#2c3560}.l-pv.b{font-weight:900}
 .l-ct{fill:#a9b8d8;font-weight:900;stroke:#161e30;opacity:.85}.l-nc{fill:#a9b8d8;font-weight:700;stroke:#161e30}.l-dot{fill:#a9b8d8}
 .qd{cursor:pointer}.e-glow{fill:#f43f5e;opacity:.2}.e-rg{fill:none;stroke:#f43f5e}.e-c{fill:#f43f5e;stroke:#fff}
@@ -395,6 +395,17 @@ html.lt,html.lt body{background:#f4f7fb}
 #bnav button b{filter:none!important;opacity:1!important}
 #bnav button.on b{background:rgba(255,75,85,.16);border-radius:99px;width:54px;margin:0 auto 1px}
 html.lt #bnav button.on b{background:rgba(227,18,27,.1)}
+/* شنو الجديد */
+.wnhero{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1c2557,#14213f);border:1px solid #3a4a8c;border-radius:18px;padding:12px 14px}
+.wnhero img{width:52px;height:52px;border-radius:14px}.wnhero b{display:block;font-weight:900;font-size:16px}.wnhero span{font-size:12.5px;color:#a9b8d8}
+.wnc{display:flex;gap:12px;align-items:flex-start;background:rgba(22,32,50,.92);border:1px solid #2c3a55;border-radius:16px;padding:12px;animation:hup .5s cubic-bezier(.2,.8,.2,1) both}
+.wnc .wni{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(124,199,255,.1);border:1px solid rgba(124,199,255,.25)}
+.wnc div{flex:1}.wnc b{display:block;font-weight:900;font-size:15px}.wnc p{font-size:13px;line-height:1.75;color:#c7d2ee;margin-top:2px}
+.wnb{margin-top:6px;border:1px solid #60a5fa;background:rgba(37,99,235,.15);color:#93c5fd;border-radius:99px;padding:4px 12px;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
+.lt .wnhero{background:linear-gradient(135deg,#eef2ff,#fff);border-color:#c7d2fe}.lt .wnhero span{color:#5a6b8c}
+.lt .wnc{background:#fff;border-color:#d5deec}.lt .wnc p{color:#33456b}.lt .wnc .wni{background:#eef6ff;border-color:#cfe3fb}.lt .wnb{background:#eff6ff;color:#1d4ed8}
+.ud-new.udin,.ud-go.udin,.ud-later.udin{animation:udin .45s cubic-bezier(.2,.8,.2,1) both}
+.ud-card.prog .ck{opacity:0}
 
 </style>
 </head>
@@ -766,7 +777,10 @@ function zvb(){const w=MW/Z.k,h=MH/Z.k;Z.cx=Math.max(w/2-40,Math.min(MW-w/2+40,Z
 function overlay(){const k=1/Z.k,L=(FEED.items||[])[0],[vx,vy,vw,vh]=zvb();let s="";
   const T=(x,y,t,sz,cls)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cls}" style="font-size:${(sz*k).toFixed(2)}px;stroke-width:${(3*k).toFixed(2)}px">${esc(t)}</text>`;
   const iq=mp(42.35,33.9);s+=T(iq[0],iq[1],"العراق",Z.k>=1.8?13:16,"l-iq"+(Z.k>=1.8?" f":""));
-  for(const n of(Z.k>=1.8?Object.keys(PVC):PV0)){const c=PVC[n];if(c)s+=T(c[0],c[1]+4*k,n,Z.k>=1.8?9.5:10.5,"l-pv"+(n==="بغداد"||n==="البصرة"?" b":""))}
+  /* أماكن ما نكتب بيها اسم محافظة: نقطة موقعك وأرقام الدوائر */
+  const busy=[];if(MYLOC){const[ux,uy]=mp(MYLOC.lon,MYLOC.lat);busy.push([ux,uy,22*k,12*k]);if(LOCR){const pk=MS/(111.32*Math.cos(MYLOC.lat*Math.PI/180));[100,200].forEach(km=>busy.push([ux,uy+km*pk+8*k,26*k,9*k]))}}
+  const free=(x,y)=>!busy.some(b=>Math.abs(x-b[0])<b[2]&&Math.abs(y-b[1])<b[3]);
+  for(const n of(Z.k>=1.8?Object.keys(PVC):PV0)){const c=PVC[n];if(c&&free(c[0],c[1]))s+=T(c[0],c[1]+4*k,n,Z.k>=1.8?9.5:10.5,"l-pv"+(n==="بغداد"||n==="البصرة"?" b":""))}
   if(Z.k>=1.8)CTRY.forEach(c=>{const[x,y]=mp(c[1],c[2]);s+=T(x,y,c[0],11,"l-ct")});
   if(Z.k>=2.8)NCITY.forEach(c=>{const[x,y]=mp(c[1],c[2]);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2*k).toFixed(2)}" class="l-dot"/>`+T(x,y-6*k,c[0],9.5,"l-nc")});
   const list=hItems().slice().sort((a,c)=>(+a.mag||0)-(+c.mag||0));
@@ -901,7 +915,7 @@ function missBanner(){const it=missItem();if(!it)return"";return`<div class="nb 
 if(!LS.get("hz-push-since",0)&&pushState()==="on")LS.set("hz-push-since",Date.now());
 rcvLoad().then(()=>{if(VIEW==="home"&&!$(".hole")&&!FS&&missItem())home(true)});
 /* ===== التنقل الجديد ===== */
-function setNav(){const on=["home","safety","learn","learnt","quiz"].includes(VIEW)&&app.classList.contains("on");$("#bnav").classList.toggle("on",on);document.body.classList.toggle("nv",on);
+function setNav(){const on=["home","safety","learn","learnt","quiz","new"].includes(VIEW)&&app.classList.contains("on");$("#bnav").classList.toggle("on",on);document.body.classList.toggle("nv",on);
   const cur=VIEW==="learnt"||VIEW==="quiz"?"learn":VIEW;for(const b of document.querySelectorAll("#bnav button"))b.classList.toggle("on",b.dataset.nv===cur)}
 function mapView(){home()}
 function render(){if(VIEW==="quake"&&CUR)quake(CUR);else if(VIEW==="safety")safety();else if(VIEW==="learn")learn();else if(VIEW==="learnt"||VIEW==="quiz")return;else home(true)}
@@ -936,18 +950,58 @@ function introFly(){try{const sp=$("#sp"),src=sp&&sp.querySelector(".icon"),dst=
   requestAnimationFrame(()=>requestAnimationFrame(()=>{Object.assign(f.style,{left:b.left+"px",top:b.top+"px",width:b.width+"px",height:b.height+"px",borderRadius:"11px"})}));
   setTimeout(()=>{dst.style.opacity=1;f.remove()},900);app.classList.add("intro");setTimeout(()=>app.classList.remove("intro"),2600)}catch(e){}}
 /* ===== نافذة التحديث ===== */
-function updPopup(info){if($(".upd2"))return;const v=(info&&info.v)||"",notes=(info&&info.notes)||[];const d=document.createElement("div");d.className="upd2";
+/* بعد التحديث: إذا النسخة تغيّرت (حتى لو انتقل من نسخة قديمة ما بيها هالنافذة) نعرض «تم التحديث» ويّا الجديد */
+let UPW=false;
+function verSeen(d){if(UPW&&!$(".upd2"))afterSplash(()=>updPopup(d))}
+function updPopup(info,done){if($(".upd2"))return;const v=(info&&info.v)||"",notes=(info&&info.notes)||[];const d=document.createElement("div");d.className="upd2";
   d.innerHTML=`<div class="ud-dim"></div><div class="ud-card"><svg class="ud-ic" viewBox="0 0 150 118" aria-hidden="true"><defs><linearGradient id="udl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#5b5ff0"/></linearGradient><linearGradient id="udg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22c55e"/></linearGradient><linearGradient id="uda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient></defs><g class="ly l3"><path d="M75 74 L125 96 L75 118 L25 96 Z" opacity=".55"/></g><g class="ly l2"><path d="M75 62 L125 84 L75 106 L25 84 Z" opacity=".78" stroke="#c7d7ff"/></g><g class="ly l1"><path d="M75 50 L125 72 L75 94 L25 72 Z" stroke="#e0e9ff" stroke-width="1.2"/></g><path class="ar" d="M75 2 L97 28 H84 V62 H66 V28 H53 Z" fill="url(#uda)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path class="ck" d="M52 34 L67 48 L98 16" fill="none" stroke="#6ee7b7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h3>تحديث جديد متوفر ✨</h3><p class="ud-s">نسخة أحدث من «هزة أرضية» جاهزة</p>${notes.length?`<div class="ud-new"><b>الجديد بهالتحديث:</b>${notes.map(n=>`<div>• ${esc(n)}</div>`).join("")}</div>`:""}
   <button class="ud-go">حدّث الآن</button><div class="ud-bar" hidden><i></i><span>0%</span></div><button class="ud-later">لاحقاً</button><div class="ud-v">${v?"الإصدار "+esc(v):""}</div></div>`;document.body.append(d);
+  if(v)LS.set("hz-lastv",v);
   d.querySelector(".ud-later").onclick=()=>d.remove();
+  if(done){const c=d.querySelector(".ud-card");c.classList.add("done");c.querySelector("h3").textContent="تم تحديث التطبيق ✨";c.querySelector(".ud-s").textContent="صار عندك الإصدار الجديد من «هزة أرضية»";d.querySelector(".ud-later").hidden=true;const g=d.querySelector(".ud-go");g.textContent="تمام";g.onclick=()=>d.remove();return}
   d.querySelector(".ud-go").onclick=()=>{const c=d.querySelector(".ud-card");c.classList.add("prog");d.querySelector(".ud-go").hidden=true;d.querySelector(".ud-later").hidden=true;const nw=d.querySelector(".ud-new");if(nw)nw.hidden=true;const bar=d.querySelector(".ud-bar");bar.hidden=false;c.querySelector("h3").textContent="جاري التحديث…";c.querySelector(".ud-s").textContent="لحظات وينتهي، لا تسد التطبيق";
-    const t0=Date.now(),D=1800;(function step(){const p=Math.min(1,(Date.now()-t0)/D),e=1-Math.pow(1-p,3),pc=Math.round(e*100);bar.querySelector("i").style.width=pc+"%";bar.querySelector("span").textContent=pc+"%";if(p<1)requestAnimationFrame(step);else{c.classList.remove("prog");c.classList.add("done");bar.hidden=true;c.querySelector("h3").textContent="تم التحديث بنجاح ✓";c.querySelector(".ud-s").textContent="يرجع التطبيق بعد لحظة بالنسخة الجديدة";setTimeout(()=>location.reload(),1400)}})()}}
+    const t0=Date.now(),D=1800;(function step(){const p=Math.min(1,(Date.now()-t0)/D),e=1-Math.pow(1-p,3),pc=Math.round(e*100);bar.querySelector("i").style.width=pc+"%";bar.querySelector("span").textContent=pc+"%";if(p<1)requestAnimationFrame(step);else setTimeout(()=>location.reload(),250)})()}}
+
+/* ===== «تم التحديث» + صفحة «شنو الجديد» ===== */
+const APPV="2.0.1";
+const WN=[
+ {ic:"🗺️",t:"واجهة جديدة ويّا خارطة تفاعلية",d:"آخر هزة وبُعدها عنك بشاشة وحدة. كبّر الخارطة بإصبعين حتى تشوف كل المحافظات.",go:"map",b:"شوف الخارطة"},
+ {ic:"🔔",t:"فحص الإشعارات",d:"إذا ما يوصلك إشعار هزة، زر 🔔 يفحص كلشي ويصلّح اللي يگدر عليه وحده.",go:"bell",b:"افحص هسه"},
+ {ic:"⚠️",t:"تنبيه إذا فاتك إشعار",d:"إذا انتشرت هزة وما وصلك إشعارها خلال 5 دقايق، يطلعلك شريط أحمر حتى نصلّحها."},
+ {ic:"📚",t:"تعلّم عن الهزات",d:"معلومات مبسطة عن الهزات وليش تصير بالعراق، واختبار صغير من 5 أسئلة.",go:"learn",b:"ابدأ"},
+ {ic:"💡",t:"نصيحة اليوم",d:"نصيحة سلامة جديدة كل يوم من الوصايا الزلزالية الرسمية.",go:"tip",b:"شوفها"},
+ {ic:"🌗",t:"مظهر فاتح وداكن",d:"اختار الشكل اللي يريحك من زر 🌙 فوگ، أو خليه تلقائي ويّا تلفونك.",go:"theme",b:"غيّر المظهر"}];
+const WN_FIX={"2.0.1":["تصحيح كتابة اسم «العراق» على الخارطة","ترتيب أسماء المدن حول موقعك"]};
+function wnPopup(prev){if($(".upd2"))return;const big=!prev||prev<"2.0",list=big?WN.map(x=>x.ic+" "+x.t):(WN_FIX[APPV]||[]);
+  const d=document.createElement("div");d.className="upd2";
+  d.innerHTML=`<div class="ud-dim"></div><div class="ud-card done"><svg class="ud-ic" viewBox="0 0 150 118" aria-hidden="true"><defs><linearGradient id="udg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22c55e"/></linearGradient><linearGradient id="udl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#5b5ff0"/></linearGradient></defs><g class="ly l3"><path d="M75 74 L125 96 L75 118 L25 96 Z" opacity=".55"/></g><g class="ly l2"><path d="M75 62 L125 84 L75 106 L25 84 Z" opacity=".78" stroke="#c7d7ff"/></g><g class="ly l1"><path d="M75 50 L125 72 L75 94 L25 72 Z" stroke="#e0e9ff" stroke-width="1.2"/></g><linearGradient id="uda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient><path class="ar" d="M75 2 L97 28 H84 V62 H66 V28 H53 Z" fill="url(#uda)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path class="ck" d="M52 34 L67 48 L98 16" fill="none" stroke="#6ee7b7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h3>تم التحديث بنجاح ✓</h3><p class="ud-s">صار عندك الإصدار ${APPV} من «هزة أرضية»</p>${list.length?`<div class="ud-new"><b>الجديد بهالتحديث:</b>${list.map(n=>`<div>• ${esc(n)}</div>`).join("")}</div>`:""}
+  ${big?`<button class="ud-go" data-w="page">✨ شوف شنو الجديد</button>`:`<button class="ud-go" data-w="ok">تم</button>`}<div class="ud-v">الإصدار ${APPV}</div></div>`;
+  document.body.append(d);
+  d.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{d.remove();if(b.dataset.w==="page")wnPage()});
+  /* أول شي: خط التحميل، بعدها ✓ والجديد */
+  const c=d.querySelector(".ud-card"),h3=c.querySelector("h3"),sub=c.querySelector(".ud-s"),rest=[...c.querySelectorAll(".ud-new,[data-w]")],T=h3.textContent,ST=sub.textContent;
+  c.classList.remove("done");c.classList.add("prog");rest.forEach(x=>x.hidden=true);h3.textContent="جاري التحديث…";sub.textContent="لحظات ويخلص";
+  const bar=document.createElement("div");bar.className="ud-bar";bar.innerHTML="<i></i><span>0%</span>";sub.after(bar);
+  const t0=Date.now(),D=2200;(function step(){const p=Math.min(1,(Date.now()-t0)/D),pc=Math.round((1-Math.pow(1-p,3))*100);bar.querySelector("i").style.width=pc+"%";bar.querySelector("span").textContent=pc+"%";
+    if(p<1)requestAnimationFrame(step);else setTimeout(()=>{bar.remove();c.classList.remove("prog");c.classList.add("done");h3.textContent=T;sub.textContent=ST;rest.forEach(x=>{x.hidden=false;x.classList.add("udin")})},250)})()}
+function wnPage(){VIEW="new";CUR=null;history.pushState({v:"home"},"","./");
+  let h=`<div class="top"><button class="back" data-act="home" aria-label="رجوع">→</button><div class="tt"><b>✨ شنو الجديد</b><small>الإصدار ${APPV} من «هزة أرضية»</small></div></div><div class="pg"><div class="wnhero"><img src="icon-192.png" alt=""><div><b>التطبيق صار أحلى وأسهل</b><span>هاي أهم الأشياء الجديدة، واضغط على أي وحدة حتى تجربها</span></div></div>`;
+  WN.forEach((x,i)=>h+=`<div class="wnc" style="animation-delay:${.06*i}s"><span class="wni">${x.ic}</span><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${x.go?`<button class="wnb" data-wg="${x.go}">${esc(x.b)} ←</button>`:""}</div></div>`);
+  h+=`<button class="btn b" data-wg="tour">👆 جولة سريعة بالواجهة</button><button class="btn s" data-act="home">رجوع للرئيسية</button><div class="rt">${RIGHTS}</div></div>`;
+  app.innerHTML=h;fixYear();window.scrollTo(0,0);setNav()}
+app.addEventListener("click",e=>{const g=e.target.closest("[data-wg]");if(!g)return;e.stopImmediatePropagation();const v=g.dataset.wg;
+  if(v==="learn"){go("learn");return}
+  home();if(v==="bell")bellSheet();else if(v==="theme")showTheme();else if(v==="tour")setTimeout(tour,300);
+  else if(v==="map")setTimeout(()=>{const m=$("#hmap");if(m)m.scrollIntoView({block:"center",behavior:"smooth"})},100);
+  else if(v==="tip")setTimeout(()=>{const t=$(".tipd");if(t)t.scrollIntoView({block:"center",behavior:"smooth"})},100)},true);
 
 /* ===== التشغيل ===== */
 if("serviceWorker" in navigator){const hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),30*60e3)}).catch(()=>{});
-  let UPI=null;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||$(".upd2"))return;const show=()=>{if(!$(".upd2"))afterSplash(()=>updPopup(UPI))};try{navigator.serviceWorker.controller.postMessage({type:"ver"})}catch(e){}setTimeout(show,1200)});
-  navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.ver){UPI={v:d.ver,notes:d.notes||[]};if(!$(".upd2"))afterSplash(()=>updPopup(UPI))}else if(d.q){loadFeed().then(()=>go("quake",d.q))}else if(d.rcv){RCV=d.rcv}})}
+  let UPI=null;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||$(".upd2"))return;UPW=true;try{navigator.serviceWorker.controller.postMessage({type:"ver"})}catch(e){}setTimeout(()=>{if(!$(".upd2")&&UPW)afterSplash(()=>updPopup(UPI))},1500)});
+  navigator.serviceWorker.ready.then(()=>{try{navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage({type:"ver"})}catch(e){}});
+  navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.ver){UPI={v:d.ver,notes:d.notes||[]};verSeen(UPI)}else if(d.q){loadFeed().then(()=>go("quake",d.q))}else if(d.rcv){RCV=d.rcv}})}
 (async function start(){
   const net=loadFeed();
   if(Q)await Promise.race([net,new Promise(r=>setTimeout(r,2500))]);
@@ -957,7 +1011,9 @@ if("serviceWorker" in navigator){const hadSW=!!navigator.serviceWorker.controlle
   net.then(ok=>{if(ok&&!FS){if(VIEW==="home")home(true);else if(VIEW==="quake"&&CUR&&!byPid(CUR))home()}if(Q&&!byPid(Q))setTimeout(()=>loadFeed().then(()=>{if(byPid(Q))go("quake",Q)}),4000)});
   afterSplash(()=>{app.classList.add("on");setNav();if(LS.get("hz-ob",false))introFly();
     const next=()=>{if(!LS.get("hz-tour2",false)&&VIEW==="home")setTimeout(tour,LS.get("hz-ob",false)?2400:400)};
-    if(!LS.get("hz-ob",false)&&!Q)onboarding(()=>{home();next()});else next()});
+    if(!LS.get("hz-ob",false)){LS.set("hz-ver",APPV);if(!Q)onboarding(()=>{home();next()});else next()}
+    else if(LS.get("hz-ver","")!==APPV){const prev=LS.get("hz-ver","");LS.set("hz-ver",APPV);LS.set("hz-tour2",true);setTimeout(()=>wnPopup(prev),Q?600:2300)}
+    else next()});
   if(pushState()!=="on"&&pushSupported()&&Notification.permission==="granted")pushRegister().then(()=>render()).catch(()=>{});
   else if(pushState()==="on"&&Date.now()-LS.get("hz-push-at",0)>7*864e5)pushRegister().catch(()=>{});
   setTimeout(()=>{sendEvents(false);flushFelt()},3000);
