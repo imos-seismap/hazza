@@ -1,7 +1,7 @@
 // تطبيق «هزة أرضية» للمواطنين - غيّر رقم النسخة كل ما ترفع تعديل
-const VERSION = "hazza-v2.1.0";
+const VERSION = "hazza-v2.2.0";
 // «الجديد بهالتحديث» اللي يطلع بنافذة التحديث، عدّله ويّا كل تحديث
-const NOTES = ["🌐 اللغة الإنجليزية: من زر 🌙 ← اللغة ← English", "توحيد لغة التطبيق بالعربية الفصحى"];
+const NOTES = ["📚 رسوم متحركة في قسم «تعلّم» تشرح البؤرة ومركز الهزة", "〰️ موضوع جديد: موجتا P و S وكيف تنتقل الهزة", "إصلاح ظهور نافذة التحديث مرتين"];
 const META = "hazza-meta";
 const CORE = ['./', 'index.html', 'config.js', 'push-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'badge-96.png',
   'img/org.png', 'img/imos.png', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2'];
