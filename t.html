@@ -5,7 +5,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="تجربة الاسم">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link id="mf" rel="manifest" href="data:application/json,{}">
+<link rel="manifest" href="t.webmanifest">
 <title>تجربة الاسم</title>
 <style>
 body{font-family:-apple-system,system-ui,sans-serif;background:#0f1722;color:#e8eef5;margin:0;padding:calc(env(safe-area-inset-top) + 20px) 18px 30px}
@@ -13,7 +13,7 @@ h1{font-size:22px;margin:0 0 6px}p{color:#9fb0c3;margin:0 0 16px;font-size:14px;
 .r{background:#1d2a3a;border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;font-size:16px}
 .r b{font-weight:800}.ok{color:#7ee2a0}.no{color:#ff9b9b}
 </style></head><body>
-<h1>🧪 تجربة نقل الاسم</h1>
+<h1>🧪 تجربة نقل الاسم (2)</h1>
 <p>صفحة تجربة مؤقتة. لا تؤثر على تطبيق «هزة أرضية».</p>
 <div id="out"></div>
 <script>
@@ -23,10 +23,6 @@ h1{font-size:22px;margin:0 0 6px}p{color:#9fb0c3;margin:0 0 16px;font-size:14px;
   var ls=''; try{ if(n) localStorage.setItem('tn', n); ls=localStorage.getItem('tn')||''; }catch(e){}
   if(n) document.cookie='tn='+encodeURIComponent(n)+'; max-age=31536000; path=/; SameSite=Lax';
   var ck=(document.cookie.match(/(?:^|; )tn=([^;]*)/)||[])[1]; ck=ck?decodeURIComponent(ck):'';
-  // دليل تثبيت يحمل الاسم داخل رابط البداية
-  var base=location.href.split('?')[0];
-  var m={name:'تجربة الاسم',short_name:'تجربة الاسم',display:'standalone',start_url:base+(n?'?n='+encodeURIComponent(n):''),scope:base.replace(/[^/]*$/,''),icons:[{src:base.replace(/[^/]*$/,'')+'icon-192.png',sizes:'192x192',type:'image/png'}]};
-  document.getElementById('mf').href='data:application/json,'+encodeURIComponent(JSON.stringify(m));
   function row(t,v){return '<div class="r"><span>'+t+'</span><b class="'+(v?'ok':'no')+'">'+(v?v:'لا يوجد')+'</b></div>';}
   document.getElementById('out').innerHTML=
     row('طريقة الفتح', standalone?'من الشاشة الرئيسية':'من المتصفح')+
