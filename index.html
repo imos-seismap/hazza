@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>هزة أرضية - الرصد الزلزالي</title>
 <meta name="description" content="التطبيق الرسمي لأخبار الهزات الأرضية في العراق - قسم الرصد الزلزالي، الهيئة العامة للأنواء الجوية والرصد الزلزالي">
-<meta name="theme-color" content="#050d1f" id="thc">
+<meta name="theme-color" content="#050d1f" id="thc"><meta name="color-scheme" content="dark light">
 <script>var NEW_HOST="https://hazza-iq.pages.dev/";if(NEW_HOST&&location.hostname==="imos-seismap.github.io")location.replace(NEW_HOST+location.search+location.hash);</script>
 <script>(function(){try{if(JSON.parse(localStorage.getItem("hz-lang")||"\"ar\"")==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";h.classList.add("en")}}catch(e){}})()</script>
 <script>(function(){try{var t=JSON.parse(localStorage.getItem("hz-theme")||"\"auto\"")}catch(e){t="auto"}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);if(l){document.documentElement.classList.add("lt");document.getElementById("thc")&&document.getElementById("thc").setAttribute("content","#eef2f9")}})()</script>
@@ -620,6 +620,10 @@ a.btn{text-decoration:none}
 .cfb{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0;padding:3px 10px;border-radius:20px;background:#123a24;color:#7ee2a0;font-weight:800;font-size:12.5px}
 .pg>.cfb{margin:2px 2px 10px}
 html.lt .cfb{background:#e2f4ea;color:#17803d}
+
+/* 2.5.1: يمنع متصفح سامسونغ من قلب ألوان التطبيق (الوضع الداكن القسري) */
+:root{color-scheme:dark}html.lt{color-scheme:light}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}html.lt{color-scheme:light}}
 
 </style>
 </head>
@@ -1241,7 +1245,7 @@ function updPopup(info,done){if($(".upd2"))return;const v=(info&&info.v)||"",not
     const t0=Date.now(),D=1800;(function step(){const p=Math.min(1,(Date.now()-t0)/D),e=1-Math.pow(1-p,3),pc=Math.round(e*100);bar.querySelector("i").style.width=pc+"%";bar.querySelector("span").textContent=pc+"%";if(p<1)requestAnimationFrame(step);else{LS.set("hz-upbar",Date.now());setTimeout(()=>location.reload(),250)}})()}}
 
 /* ===== «تم التحديث» + صفحة «ما الجديد» ===== */
-const APPV="2.5.0";
+const APPV="2.5.1";
 const WN=[
  {ic:"🗺️",t:"واجهة جديدة مع خارطة تفاعلية",d:"آخر هزة وبُعدها عنك في شاشة واحدة، وكبّر الخارطة بإصبعين لعرض كل المحافظات.",go:"map",b:"عرض الخارطة"},
  {ic:"🔔",t:"فحص الإشعارات",d:"إذا لم يصلك إشعار هزة، يفحص زر 🔔 كل الإعدادات ويصلح ما يستطيع تلقائياً.",go:"bell",b:"افحص الآن"},
@@ -1250,7 +1254,7 @@ const WN=[
  {ic:"💡",t:"نصيحة اليوم",d:"نصيحة سلامة جديدة كل يوم من الوصايا الزلزالية الرسمية.",go:"tip",b:"عرضها"},
  {ic:"🌐",t:"اللغة الإنجليزية",d:"واجهة كاملة باللغة الإنجليزية من زر 🌙 ← اللغة.",go:"theme",b:"اختر اللغة"},
  {ic:"🌗",t:"مظهر فاتح وداكن",d:"اختر الشكل المريح لك من زر 🌙 في الأعلى، أو اتركه تلقائياً حسب هاتفك.",go:"theme",b:"غيّر المظهر"}];
-const WN_FIX={"2.5.0":["علامة «✓ معلومات مؤكدة» على الهزة بعد اعتماد نتائج التحليل","تحميل أسرع لصور التقارير","تجهيز التطبيق لاستقبال أعداد كبيرة من المستخدمين"],"2.4.0":["تبويب «⚙️ الإعدادات»: فحص الإشعارات، والإشعار التجريبي، وصوت الإشعار","تنبيه بصوت داخل التطبيق عند وصول هزة","زر اللغة 🌐 بالأعلى بجانب زر المظهر","إشعار مميز للهزات القوية في الأندرويد"],"2.3.1":["وصول أسرع للإشعارات والتقارير وقت الزحمة","إرسال «شعرت بها» تلقائياً حتى لو كان الخادم مزدحماً"],"2.0.1":["تصحيح كتابة اسم «العراق» على الخارطة","ترتيب أسماء المدن حول موقعك"],"2.0.2":["توحيد لغة التطبيق بالعربية الفصحى","تحسينات بسيطة في النصوص"],"2.1.0":["🌐 اللغة الإنجليزية: من زر 🌙 ← اللغة ← English","توحيد لغة التطبيق بالعربية الفصحى"],"2.2.0":["📚 رسوم متحركة في قسم «تعلّم» تشرح البؤرة ومركز الهزة","〰️ موضوع جديد: موجتا P و S وكيف تنتقل الهزة","إصلاح ظهور نافذة التحديث مرتين"],"2.3.0":["🌐 زر اللغة في الشريط السفلي","🌊 فلم «شاهد كيف انتشرت الهزة» في صفحة الهزة","🏗️ الهندسة الزلزالية: طاولة الهزّ، خرافة أم حقيقة، افحص بيتك، ثبّت بيتك","🏃 تمرين «انخفض، احتمِ، تمسّك»","⚠️ وضع الطوارئ بعد الهزات القوية","📣 التنبيهات الرسمية ونفي الشائعات","📲 مشاركة الهزة كستوري","💡 نصيحة جديدة كل يوم، وأسئلة متنوعة في الاختبار"]};
+const WN_FIX={"2.5.1":["إصلاح ألوان الخارطة في متصفح سامسونغ عند تفعيل الوضع الداكن فيه"],"2.5.0":["علامة «✓ معلومات مؤكدة» على الهزة بعد اعتماد نتائج التحليل","تحميل أسرع لصور التقارير","تجهيز التطبيق لاستقبال أعداد كبيرة من المستخدمين"],"2.4.0":["تبويب «⚙️ الإعدادات»: فحص الإشعارات، والإشعار التجريبي، وصوت الإشعار","تنبيه بصوت داخل التطبيق عند وصول هزة","زر اللغة 🌐 بالأعلى بجانب زر المظهر","إشعار مميز للهزات القوية في الأندرويد"],"2.3.1":["وصول أسرع للإشعارات والتقارير وقت الزحمة","إرسال «شعرت بها» تلقائياً حتى لو كان الخادم مزدحماً"],"2.0.1":["تصحيح كتابة اسم «العراق» على الخارطة","ترتيب أسماء المدن حول موقعك"],"2.0.2":["توحيد لغة التطبيق بالعربية الفصحى","تحسينات بسيطة في النصوص"],"2.1.0":["🌐 اللغة الإنجليزية: من زر 🌙 ← اللغة ← English","توحيد لغة التطبيق بالعربية الفصحى"],"2.2.0":["📚 رسوم متحركة في قسم «تعلّم» تشرح البؤرة ومركز الهزة","〰️ موضوع جديد: موجتا P و S وكيف تنتقل الهزة","إصلاح ظهور نافذة التحديث مرتين"],"2.3.0":["🌐 زر اللغة في الشريط السفلي","🌊 فلم «شاهد كيف انتشرت الهزة» في صفحة الهزة","🏗️ الهندسة الزلزالية: طاولة الهزّ، خرافة أم حقيقة، افحص بيتك، ثبّت بيتك","🏃 تمرين «انخفض، احتمِ، تمسّك»","⚠️ وضع الطوارئ بعد الهزات القوية","📣 التنبيهات الرسمية ونفي الشائعات","📲 مشاركة الهزة كستوري","💡 نصيحة جديدة كل يوم، وأسئلة متنوعة في الاختبار"]};
 function wnPopup(prev){if($(".upd2"))return;const big=!prev||prev<"2.0",list=big?WN.map(x=>x.ic+" "+x.t):(WN_FIX[APPV]||[]);
   const d=document.createElement("div");d.className="upd2";
   d.innerHTML=`<div class="ud-dim"></div><div class="ud-card done"><svg class="ud-ic" viewBox="0 0 150 118" aria-hidden="true"><defs><linearGradient id="udg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22c55e"/></linearGradient><linearGradient id="udl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#5b5ff0"/></linearGradient></defs><g class="ly l3"><path d="M75 74 L125 96 L75 118 L25 96 Z" opacity=".55"/></g><g class="ly l2"><path d="M75 62 L125 84 L75 106 L25 84 Z" opacity=".78" stroke="#c7d7ff"/></g><g class="ly l1"><path d="M75 50 L125 72 L75 94 L25 72 Z" stroke="#e0e9ff" stroke-width="1.2"/></g><linearGradient id="uda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient><path class="ar" d="M75 2 L97 28 H84 V62 H66 V28 H53 Z" fill="url(#uda)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path class="ck" d="M52 34 L67 48 L98 16" fill="none" stroke="#6ee7b7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
