@@ -656,6 +656,13 @@ html.lt .dock26{background:rgba(255,255,255,.97);border-color:#d5deeb}html.lt .d
 #rdBar{position:fixed;left:10px;right:10px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:41;height:52px;border-radius:999px;background:rgba(15,31,58,.97);border:1px solid #60a5fa;box-shadow:0 0 22px rgba(78,161,255,.4);display:flex;align-items:center;gap:10px;padding:0 14px 0 6px;color:#fff;zoom:calc(1/var(--fz,1))}
 #rdBar button{width:40px;height:40px;border-radius:50%;border:0;background:#2f6fe0;color:#fff;font-size:16px;flex:none;cursor:pointer}#rdBar .rdw{flex:1;display:flex;gap:2px;align-items:center;height:22px}#rdBar .rdw i{flex:1;border-radius:2px;background:#2a3b5c}#rdBar .rdw i.on{background:#60a5fa}#rdBar span{font-size:12.5px;font-weight:900;opacity:.85}
 
+.dpmap{position:relative}.dpst3{overflow:hidden}.dp3d{position:relative;transform-origin:50% 55%;will-change:transform}
+.dpbm{position:absolute;inset:0;pointer-events:none}.dpbm i{position:absolute;width:3px;background:linear-gradient(to top,rgba(255,215,130,.95),rgba(255,215,130,0));filter:drop-shadow(0 0 4px #ffcf70);transform-origin:50% 100%}
+.stg.cur .stdt{fill:#fff;r:5px}.stg.cur .strg{stroke:#fff}
+.dpcur{position:absolute;top:10px;right:10px;background:rgba(10,20,40,.88);border:1px solid #c9a35a;border-radius:12px;padding:6px 12px;display:flex;align-items:baseline;gap:8px}.dpcur b{font-size:15px;font-weight:900;color:#ffe7b0}.dpcur span{font-size:12px;color:#9fb2cf;direction:ltr}
+.dprp{position:absolute;bottom:10px;left:10px;background:rgba(10,20,40,.88);border:1px solid #2f5aa0;color:#cfe0ff;border-radius:99px;padding:5px 14px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.ltdp{border:1px solid #c9a35a;background:linear-gradient(135deg,rgba(30,58,138,.35),rgba(201,163,90,.12))}
+
 </style>
 </head>
 <body>
@@ -1276,7 +1283,7 @@ function updPopup(info,done){if($(".upd2"))return;const v=(info&&info.v)||"",not
     const t0=Date.now(),D=1800;(function step(){const p=Math.min(1,(Date.now()-t0)/D),e=1-Math.pow(1-p,3),pc=Math.round(e*100);bar.querySelector("i").style.width=pc+"%";bar.querySelector("span").textContent=pc+"%";if(p<1)requestAnimationFrame(step);else{LS.set("hz-upbar",Date.now());setTimeout(()=>location.reload(),250)}})()}}
 
 /* ===== «تم التحديث» + صفحة «ما الجديد» ===== */
-const APPV="2.6.0";
+const APPV="2.6.1";
 const WN=[
  {ic:"🗺️",t:"واجهة جديدة مع خارطة تفاعلية",d:"آخر هزة وبُعدها عنك في شاشة واحدة، وكبّر الخارطة بإصبعين لعرض كل المحافظات.",go:"map",b:"عرض الخارطة"},
  {ic:"🔔",t:"فحص الإشعارات",d:"إذا لم يصلك إشعار هزة، يفحص زر 🔔 كل الإعدادات ويصلح ما يستطيع تلقائياً.",go:"bell",b:"افحص الآن"},
@@ -1285,7 +1292,7 @@ const WN=[
  {ic:"💡",t:"نصيحة اليوم",d:"نصيحة سلامة جديدة كل يوم من الوصايا الزلزالية الرسمية.",go:"tip",b:"عرضها"},
  {ic:"🌐",t:"اللغة الإنجليزية",d:"واجهة كاملة باللغة الإنجليزية من زر 🌙 ← اللغة.",go:"theme",b:"اختر اللغة"},
  {ic:"🌗",t:"مظهر فاتح وداكن",d:"اختر الشكل المريح لك من زر 🌙 في الأعلى، أو اتركه تلقائياً حسب هاتفك.",go:"theme",b:"غيّر المظهر"}];
-const WN_FIX={"2.6.0":["صفحة الهزة بتصميم جديد: «هل شعرت بها» أولاً، وأزرار المشاركة في شريط سفلي ثابت","🔊 زر «استمع للخبر» لقراءة الخبر بصوت مسموع","🔠 خيار حجم الخط في الإعدادات","🏛️ صفحة «تعرّف على قسم الرصد الزلزالي» مع خارطة محطات الرصد"],"2.5.1":["إصلاح ألوان الخارطة في متصفح سامسونغ عند تفعيل الوضع الداكن فيه"],"2.5.0":["علامة «✓ معلومات مؤكدة» على الهزة بعد اعتماد نتائج التحليل","تحميل أسرع لصور التقارير","تجهيز التطبيق لاستقبال أعداد كبيرة من المستخدمين"],"2.4.0":["تبويب «⚙️ الإعدادات»: فحص الإشعارات، والإشعار التجريبي، وصوت الإشعار","تنبيه بصوت داخل التطبيق عند وصول هزة","زر اللغة 🌐 بالأعلى بجانب زر المظهر","إشعار مميز للهزات القوية في الأندرويد"],"2.3.1":["وصول أسرع للإشعارات والتقارير وقت الزحمة","إرسال «شعرت بها» تلقائياً حتى لو كان الخادم مزدحماً"],"2.0.1":["تصحيح كتابة اسم «العراق» على الخارطة","ترتيب أسماء المدن حول موقعك"],"2.0.2":["توحيد لغة التطبيق بالعربية الفصحى","تحسينات بسيطة في النصوص"],"2.1.0":["🌐 اللغة الإنجليزية: من زر 🌙 ← اللغة ← English","توحيد لغة التطبيق بالعربية الفصحى"],"2.2.0":["📚 رسوم متحركة في قسم «تعلّم» تشرح البؤرة ومركز الهزة","〰️ موضوع جديد: موجتا P و S وكيف تنتقل الهزة","إصلاح ظهور نافذة التحديث مرتين"],"2.3.0":["🌐 زر اللغة في الشريط السفلي","🌊 فلم «شاهد كيف انتشرت الهزة» في صفحة الهزة","🏗️ الهندسة الزلزالية: طاولة الهزّ، خرافة أم حقيقة، افحص بيتك، ثبّت بيتك","🏃 تمرين «انخفض، احتمِ، تمسّك»","⚠️ وضع الطوارئ بعد الهزات القوية","📣 التنبيهات الرسمية ونفي الشائعات","📲 مشاركة الهزة كستوري","💡 نصيحة جديدة كل يوم، وأسئلة متنوعة في الاختبار"]};
+const WN_FIX={"2.6.1":["📡 خارطة محطات الرصد في صفحة القسم أصبحت متحركة، وتُظهر المحطات واحدة تلو الأخرى","🏛️ «تعرّف على قسم الرصد الزلزالي» أصبح في أعلى صفحة «تعلّم»"],"2.6.0":["صفحة الهزة بتصميم جديد: «هل شعرت بها» أولاً، وأزرار المشاركة في شريط سفلي ثابت","🔊 زر «استمع للخبر» لقراءة الخبر بصوت مسموع","🔠 خيار حجم الخط في الإعدادات","🏛️ صفحة «تعرّف على قسم الرصد الزلزالي» مع خارطة محطات الرصد"],"2.5.1":["إصلاح ألوان الخارطة في متصفح سامسونغ عند تفعيل الوضع الداكن فيه"],"2.5.0":["علامة «✓ معلومات مؤكدة» على الهزة بعد اعتماد نتائج التحليل","تحميل أسرع لصور التقارير","تجهيز التطبيق لاستقبال أعداد كبيرة من المستخدمين"],"2.4.0":["تبويب «⚙️ الإعدادات»: فحص الإشعارات، والإشعار التجريبي، وصوت الإشعار","تنبيه بصوت داخل التطبيق عند وصول هزة","زر اللغة 🌐 بالأعلى بجانب زر المظهر","إشعار مميز للهزات القوية في الأندرويد"],"2.3.1":["وصول أسرع للإشعارات والتقارير وقت الزحمة","إرسال «شعرت بها» تلقائياً حتى لو كان الخادم مزدحماً"],"2.0.1":["تصحيح كتابة اسم «العراق» على الخارطة","ترتيب أسماء المدن حول موقعك"],"2.0.2":["توحيد لغة التطبيق بالعربية الفصحى","تحسينات بسيطة في النصوص"],"2.1.0":["🌐 اللغة الإنجليزية: من زر 🌙 ← اللغة ← English","توحيد لغة التطبيق بالعربية الفصحى"],"2.2.0":["📚 رسوم متحركة في قسم «تعلّم» تشرح البؤرة ومركز الهزة","〰️ موضوع جديد: موجتا P و S وكيف تنتقل الهزة","إصلاح ظهور نافذة التحديث مرتين"],"2.3.0":["🌐 زر اللغة في الشريط السفلي","🌊 فلم «شاهد كيف انتشرت الهزة» في صفحة الهزة","🏗️ الهندسة الزلزالية: طاولة الهزّ، خرافة أم حقيقة، افحص بيتك، ثبّت بيتك","🏃 تمرين «انخفض، احتمِ، تمسّك»","⚠️ وضع الطوارئ بعد الهزات القوية","📣 التنبيهات الرسمية ونفي الشائعات","📲 مشاركة الهزة كستوري","💡 نصيحة جديدة كل يوم، وأسئلة متنوعة في الاختبار"]};
 function wnPopup(prev){if($(".upd2"))return;const big=!prev||prev<"2.0",list=big?WN.map(x=>x.ic+" "+x.t):(WN_FIX[APPV]||[]);
   const d=document.createElement("div");d.className="upd2";
   d.innerHTML=`<div class="ud-dim"></div><div class="ud-card done"><svg class="ud-ic" viewBox="0 0 150 118" aria-hidden="true"><defs><linearGradient id="udg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22c55e"/></linearGradient><linearGradient id="udl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#5b5ff0"/></linearGradient></defs><g class="ly l3"><path d="M75 74 L125 96 L75 118 L25 96 Z" opacity=".55"/></g><g class="ly l2"><path d="M75 62 L125 84 L75 106 L25 84 Z" opacity=".78" stroke="#c7d7ff"/></g><g class="ly l1"><path d="M75 50 L125 72 L75 94 L25 72 Z" stroke="#e0e9ff" stroke-width="1.2"/></g><linearGradient id="uda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient><path class="ar" d="M75 2 L97 28 H84 V62 H66 V28 H53 Z" fill="url(#uda)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path class="ck" d="M52 34 L67 48 L98 16" fill="none" stroke="#6ee7b7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1784,19 +1791,19 @@ function stationsSvg(){const X0=38.4,X1=49.0,Y0=28.8,Y1=37.6,W=360,k=Math.cos(33
   if(MAPX.lake)s+=`<path d="${P(MAPX.lake)}" class="stlk"/>`;if(MAPX.riv)s+=`<path d="${P(MAPX.riv,false)}" class="striv"/>`;
   STN.forEach(([n,lo,la,o],i)=>{const [x,y]=pj(lo,la),d=((i*.23)%2.4).toFixed(2);
     const [tx,ty,an]=o==="tl"?[-12,-7,"middle"]:o==="e"?[9,4,"end"]:o==="b"?[0,16,"middle"]:[0,-9,"middle"];
-    s+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="4" class="strg"><animate attributeName="r" values="3;14" dur="2.4s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="${d}s" repeatCount="indefinite"/></circle><circle r="3.4" class="stdt"/><text x="${tx}" y="${ty}" text-anchor="${an}" class="sttx">${n}</text></g>`});
+    s+=`<g class="stg" data-i="${i}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="4" class="strg"><animate attributeName="r" values="3;14" dur="2.4s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="${d}s" repeatCount="indefinite"/></circle><circle r="3.4" class="stdt"/><text x="${tx}" y="${ty}" text-anchor="${an}" class="sttx">${n}</text></g>`});
   return s+"</svg>"}
 function dept(from){VIEW="dept";CUR=null;if(from)DEPT_FROM=from;
   let h=`<div class="top"><button class="back" data-dback aria-label="رجوع">→</button><div class="tt"><b>🏛️ قسم الرصد الزلزالي</b><small>الهيئة العامة للأنواء الجوية والرصد الزلزالي</small></div></div><div class="pg dp26">`;
   h+=`<div class="dphero"><b>نرصد الأرض على مدار الساعة</b><span>يرصد القسم النشاط الزلزالي في العراق عبر شبكة محطات حديثة، ويحلّل الهزات ويصدر التقارير الرسمية لإيصال المعلومة الدقيقة إلى كل مواطن.</span></div>`;
-  h+=`<h4 class="dph">📡 الشبكة الزلزالية العراقية</h4><div class="dpmap">${stationsSvg()}</div>`;
+  h+=`<h4 class="dph">📡 الشبكة الزلزالية العراقية</h4><div class="dpmap"><div class="dpst3"><div class="dp3d">${stationsSvg()}</div></div><div class="dpcur" hidden><b></b><span></span></div><button type="button" class="dprp" data-dprp hidden>▶ إعادة العرض</button></div>`;
   h+=`<div class="dpst"><div><b>${STN.length}</b><span>محطة رصد</span></div><div><b>24/7</b><span>رصد مستمر</span></div><div><b>فوري</b><span>نقل البيانات</span></div></div>`;
   const S=[["🌍","تحدث الهزة","تنتشر الموجات الزلزالية في باطن الأرض"],["📡","ترصدها المحطات","تسجّل المحطات الاهتزاز وترسله فوراً"],["🧑‍🔬","يحلّلها القسم","تحديد القوة والعمق والموقع والتحقق منها"],["📄","يصدر التقرير الرسمي","تقرير وخبر معتمد من القسم"],["📲","يصلك الإشعار","خلال دقائق على هاتفك"]];
   h+=`<h4 class="dph">⚡ من الهزة إلى هاتفك</h4><div class="card dpsteps">${S.map((x,i)=>`<div class="dps${i===4?" r":""}"><i>${x[0]}</i><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join("")}</div>`;
-  h+=`<div class="rt">${RIGHTS}</div></div>`;app.innerHTML=h;fixYear();window.scrollTo(0,0);setNav();trNode(app)}
+  h+=`<div class="rt">${RIGHTS}</div></div>`;app.innerHTML=h;fixYear();window.scrollTo(0,0);setNav();trNode(app);dpAnim()}
 {const _st=settings;settings=function(){_st();const v=$(".st24 .sver");if(!v)return;
   v.insertAdjacentHTML("beforebegin",`<h4 class="sth">🔠 العرض</h4><div class="card sgl">${stRow("🔠","حجم الخط",FZN[LS.get("hz-fz",1)]+(LS.get("hz-fb",false)?" · خط أعرض":""),"font")}</div><h4 class="sth">🏛️ عن التطبيق</h4><div class="card sgl">${stRow("🏛️","تعرّف على قسم الرصد الزلزالي","الشبكة الزلزالية ومن الهزة إلى هاتفك","dept")}</div>`);trNode(app)}}
-{const _ln=learn;learn=function(){_ln();const q=$(".lqz");if(q){q.insertAdjacentHTML("afterend",`<button class="ltp" data-dept="learn"><span class="lic" style="background:#1e3a8a">🏛️</span><div><b>تعرّف على قسم الرصد الزلزالي</b><span>الشبكة الزلزالية ومن الهزة إلى هاتفك</span></div><span class="chev">❮</span></button>`);trNode(q.parentElement)}}}
+{const _ln=learn;learn=function(){_ln();const q=$("#app .pg");if(q){q.insertAdjacentHTML("afterbegin",`<button class="ltp ltdp" data-dept="learn"><span class="lic" style="background:#1e3a8a">🏛️</span><div><b>تعرّف على قسم الرصد الزلزالي</b><span>الشبكة الزلزالية ومن الهزة إلى هاتفك</span></div><span class="chev">❮</span></button>`);trNode(q)}}}
 {const _rd=render;render=function(){if(VIEW==="dept")return dept();return _rd()}}
 window.addEventListener("click",e=>{const st=e.target.closest('[data-st="font"],[data-st="dept"]');if(st){e.stopImmediatePropagation();if(st.dataset.st==="font")fontSheet();else dept("settings");return}
   const d=e.target.closest("[data-dept]");if(d){e.stopImmediatePropagation();dept(d.dataset.dept);return}
@@ -1845,6 +1852,22 @@ document.addEventListener("click",e=>{const r=e.target.closest("[data-rd]");if(r
   if(e.target.closest("[data-rdstop]")){e.stopImmediatePropagation();rdStop();return}
   const m=e.target.closest("[data-nwm]");if(m){e.stopImmediatePropagation();const nw=$(".nw");if(nw){nw.classList.toggle("open");m.textContent=nw.classList.contains("open")?"إخفاء ⌃":"اقرأ الخبر كاملاً ⌄";trNode(m)}}},true);
 addEventListener("pagehide",rdStop);document.addEventListener("visibilitychange",()=>{if(document.hidden)rdStop()});
+
+/* --- خارطة المحطات المتحركة (بدون إمالة) --- */
+const DPA={raf:0,t0:0,fixed:null};
+function dpAnim(){const w=$(".dp3d");if(!w)return;cancelAnimationFrame(DPA.raf);
+  const gs=[...w.querySelectorAll(".stg")],cur=$(".dpcur"),rp=$(".dprp");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const T0=.6,DT=.5,N=gs.length,TE=T0+N*DT+.4;
+  DPA.set=t=>{const ci=Math.floor((t-T0)/DT);
+    gs.forEach((g,i)=>{const lt=t-(T0+i*DT),tx=g.querySelector(".sttx"),on=lt>=0;tx.style.opacity=on?Math.min(1,lt/.25):0;
+      const sc=on?1+.35*Math.max(0,1-Math.abs(lt-.2)/.25):.4;tx.style.transform=`scale(${sc})`;tx.style.transformBox="fill-box";tx.style.transformOrigin="center";
+      g.classList.toggle("cur",i===ci&&t<TE)});
+    if(t>=T0&&t<TE&&ci>=0&&ci<N){cur.hidden=false;cur.querySelector("b").textContent=STN[ci][0];cur.querySelector("span").textContent=(ci+1)+" / "+N}else cur.hidden=true;
+    rp.hidden=t<TE};
+  if(reduce){DPA.set(99);return}
+  DPA.t0=performance.now();const loop=n=>{const t=DPA.fixed!=null?DPA.fixed:(n-DPA.t0)/1000;DPA.set(t);if(t<TE+.2&&$(".dp3d")===w)DPA.raf=requestAnimationFrame(loop)};DPA.raf=requestAnimationFrame(loop)}
+window.addEventListener("click",e=>{if(e.target.closest("[data-dprp]")){e.stopImmediatePropagation();dpAnim()}},true);
 
 /* ===== التشغيل ===== */
 if("serviceWorker" in navigator){const hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),30*60e3)}).catch(()=>{});
