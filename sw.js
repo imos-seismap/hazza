@@ -1,7 +1,7 @@
 // تطبيق «هزة أرضية» للمواطنين - غيّر رقم النسخة كل ما ترفع تعديل
-const VERSION = "hazza-v2.4.0";
+const VERSION = "hazza-v2.5.0";
 // «الجديد بهالتحديث» اللي يطلع بنافذة التحديث، عدّله ويّا كل تحديث
-const NOTES = ["⚙️ تبويب «الإعدادات»: فحص الإشعارات وصوت التنبيه", "🔊 تنبيه بصوت داخل التطبيق عند وصول هزة", "🌐 زر اللغة بالأعلى", "⚡ وصول أسرع للإشعارات والتقارير وقت الزحمة", "🌊 فلم «شاهد كيف انتشرت الهزة»", "🏗️ الهندسة الزلزالية وتمرين «انخفض، احتمِ، تمسّك»", "⚠️ وضع الطوارئ والتنبيهات الرسمية", "📲 مشاركة الهزة كستوري"];
+const NOTES = ["✓ علامة «معلومات مؤكدة» على الهزة بعد اعتماد نتائج التحليل", "⚡ تحميل أسرع لصور التقارير", "📈 تجهيز التطبيق لأعداد كبيرة من المستخدمين"];
 const META = "hazza-meta";
 const CORE = ['./', 'index.html', 'config.js', 'push-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'badge-96.png',
   'img/org.png', 'img/imos.png', 'img/alert-s1.mp3', 'img/alert-s4.mp3', 'img/alert-s10.mp3', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2'];
@@ -21,7 +21,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   // صور التقارير: تنحفظ بالتلفون حتى تفتح بدون نت
-  if ((/googleusercontent\.com$/.test(u.hostname) && u.pathname.startsWith("/d/")) || (u.hostname === "raw.githubusercontent.com" && /\/r\/[^/]+\.jpg$/.test(u.pathname))) {
+  if ((/googleusercontent\.com$/.test(u.hostname) && u.pathname.startsWith("/d/")) || (u.hostname === "raw.githubusercontent.com" && /\/r\/[^/]+\.jpg$/.test(u.pathname)) || (u.hostname === "cdn.jsdelivr.net" && /\/r\/[^/]+\.jpg$/.test(u.pathname))) {
     e.respondWith(caches.open(IMG).then(async c => { const hit = await c.match(req); if (hit) return hit;
       try { const r = await fetch(req); if (r.ok || r.type === "opaque") { c.put(req, r.clone()); c.keys().then(ks => { if (ks.length > 40) c.delete(ks[0]); }); } return r; } catch (x) { return Response.error(); } }));
     return;
