@@ -1,5 +1,5 @@
 // تطبيق «هزة أرضية» للمواطنين - غيّر رقم النسخة كل ما ترفع تعديل
-const VERSION = "hazza-v2.6.1";
+const VERSION = "hazza-v2.6.2";
 // «الجديد بهالتحديث» اللي يطلع بنافذة التحديث، عدّله ويّا كل تحديث
 const NOTES = ["✓ علامة «معلومات مؤكدة» على الهزة بعد اعتماد نتائج التحليل", "⚡ تحميل أسرع لصور التقارير", "📈 تجهيز التطبيق لأعداد كبيرة من المستخدمين"];
 const META = "hazza-meta";
@@ -50,6 +50,7 @@ self.addEventListener("push", e => {
   e.waitUntil((async () => {
     let pf = { vib: true }; try { const c = await caches.open(META), r = await c.match("prefs"); if (r) pf = Object.assign(pf, await r.json()); } catch (_) {}
     let t = title, opt = { body, icon: "icon-192.png", badge: "badge-96.png", tag: "q-" + (d.id || Date.now()), renotify: true, dir: "rtl", lang: "ar", vibrate: [700, 120, 160, 80, 160, 80, 160], data: { link, q: d.id || "" } };
+    if (/^[A-Za-z]/.test(t)) { opt.dir = "ltr"; opt.lang = "en"; }
     if (strong) {
       // هزة قوية: اهتزاز أطول، ويبقى الإشعار على الشاشة، وزرّين
       let m = ""; try { m = JSON.parse(new URL(link, self.registration.scope).searchParams.get("qs") || "{}").m || ""; } catch (_) {}
