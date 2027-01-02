@@ -1,5 +1,5 @@
 // تطبيق «هزة أرضية» للمواطنين - غيّر رقم النسخة كل ما ترفع تعديل
-const VERSION = "hazza-v2.6.2";
+const VERSION = "hazza-v2.6.3";
 // «الجديد بهالتحديث» اللي يطلع بنافذة التحديث، عدّله ويّا كل تحديث
 const NOTES = ["✓ علامة «معلومات مؤكدة» على الهزة بعد اعتماد نتائج التحليل", "⚡ تحميل أسرع لصور التقارير", "📈 تجهيز التطبيق لأعداد كبيرة من المستخدمين"];
 const META = "hazza-meta";
@@ -22,7 +22,7 @@ self.addEventListener("fetch", e => {
   }
   // صور التقارير: تنحفظ بالتلفون حتى تفتح بدون نت
   if ((/googleusercontent\.com$/.test(u.hostname) && u.pathname.startsWith("/d/")) || (u.hostname === "raw.githubusercontent.com" && /\/r\/[^/]+\.jpg$/.test(u.pathname)) || (u.hostname === "cdn.jsdelivr.net" && /\/r\/[^/]+\.jpg$/.test(u.pathname))) {
-    e.respondWith(caches.open(IMG).then(async c => { const hit = await c.match(req); if (hit) return hit;
+    e.respondWith(caches.open(IMG).then(async c => { const hit = await c.match(req); if (hit && !(req.mode === "cors" && hit.type === "opaque")) return hit;
       try { const r = await fetch(req); if (r.ok || r.type === "opaque") { c.put(req, r.clone()); c.keys().then(ks => { if (ks.length > 40) c.delete(ks[0]); }); } return r; } catch (x) { return Response.error(); } }));
     return;
   }
